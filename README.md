@@ -20,7 +20,3 @@ about 20 minutes instead of 1.
 Pushing to the `hakyll` branch triggers `.github/workflows/deploy.yml`, which builds the
 site with Stack on CI and publishes `_site/` to GitHub Pages. No local build is needed to
 deploy. The repository's Pages source must be set to "GitHub Actions" (Settings → Pages).
-
-`publish.sh` is the old manual path (local build, rsync into the `master` branch). It is
-kept only as a fallback until the Actions deploy is confirmed working, then it and the
-`master` branch can go.

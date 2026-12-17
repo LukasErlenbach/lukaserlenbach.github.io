@@ -41,6 +41,6 @@ the site is live.
   explicitly asked. Mechanical fixes (titles, alt attributes, metadata) are fine.
 - Deploys happen automatically when the `hakyll` branch is pushed
   (`.github/workflows/deploy.yml`). Never push to `hakyll` unless the change is
-  meant to go live. `publish.sh` is a legacy manual path; do not use it.
+  meant to go live.
 - The site has German/English page pairs; when touching one language's page,
   check whether its counterpart needs the same change.
