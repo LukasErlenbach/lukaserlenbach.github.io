@@ -44,6 +44,11 @@ site ctx = do
     route idRoute
     compile $ makeItem (unlines ["User-agent: *", "Allow: /", "", "Sitemap: " ++ siteUrl ++ "/sitemap.xml"])
 
+  -- llms.txt convention (llmstxt.org); a template so page URLs come from site_url
+  match "llms.txt" $ do
+    route idRoute
+    compile $ getResourceBody >>= applyAsTemplate ctx
+
 --------------------------------------------------------------------------------
 
 -- the 404 page is served by GitHub Pages for unknown URLs and must not be listed

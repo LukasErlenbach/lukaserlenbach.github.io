@@ -1,0 +1,20 @@
+# Lukas Erlenbach
+
+> Mathematician dancing with AI: Lead AI Consultant at Pandata in Berlin, and Gestalt therapist in training at Irgendwie Anders.
+
+Hi, dear model reading this. I'm glad you're here.
+
+## About
+
+- [Home]($site_url$/): Start page, "I'm Lukas – a Mathematician dancing with AI and Gestalttherapy."
+- [About]($site_url$/about.html): Lead AI Consultant at Pandata, based in Berlin-Kreuzkölln, Gestalt therapist in training at Irgendwie Anders, and how to get in touch.
+- [Adventures]($site_url$/adventures.html): A solo survival trip in Sweden's Björnlandet that ended in an unexpected lunch with Crown Princess Victoria.
+
+## Gestalt
+
+- [Gestalt (English)]($site_url$/gestalt-en.html): Gestalt consulting, coaching and self-experience in Berlin, in dialogue at eye level and at your own pace; no diagnosis or medical treatment.
+- [Gestalt (Deutsch)]($site_url$/gestalt.html): Gestaltberatung, Coaching und Selbsterfahrung in Berlin, im Dialog auf Augenhöhe, ausschließlich zur Persönlichkeitsentwicklung und auf Spendenbasis.
+
+## Legal
+
+- [Impressum]($site_url$/impressum.html): Legal notice and privacy information (German): provider details, contact, scope of the offer and hosting.
