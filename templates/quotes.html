@@ -1,0 +1,20 @@
+<!-- Start page quotes, baked in from quotes.yaml. Every quote is in the HTML:
+     without JavaScript the first one shows and the rest only reserve height;
+     static/js/quotes.js types them out in turn. -->
+<div class="gallery-header-wrapper">
+    <div class="gallery-header quote-block">
+        <div class="quote-rotator" id="js-quote-rotator">
+            $for(quotes)$
+            <figure class="quote">
+                <blockquote$if(lang)$ lang="$lang$"$endif$>
+                    <p class="quote-text">&ldquo;$text$&rdquo;</p>
+                </blockquote>
+                $if(author)$
+                <figcaption class="quote-author">&mdash; $author$</figcaption>
+                $endif$
+            </figure>
+            $endfor$
+        </div>
+    </div>
+</div>
+<script src="/static/js/quotes.js"></script>

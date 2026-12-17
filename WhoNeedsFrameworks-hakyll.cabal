@@ -18,5 +18,8 @@ executable WhoNeedsFrameworks-hakyll
   default-language:    Haskell2010
   ghc-options:         -threaded -Wall
   build-depends:       base >= 4.7 && < 5,
+                       aeson,
+                       bytestring,
                        hakyll,
-                       time
+                       time,
+                       yaml

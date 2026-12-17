@@ -79,6 +79,100 @@ h3 {
     max-height: 25.5em;
 }
 
+/* Start page: one rhythm from the h1 down through the intro line, the
+   ornament and the quote. 2.5em here equals the gap every page has between
+   its h1 and its content (.heading margin + main row gap, in main's size). */
+.content {
+    --start-rhythm: 2.5em;
+}
+
+.start-intro {
+    display: grid;
+    row-gap: var(--start-rhythm);
+}
+
+/* Equal boxes do not look equal: the ornament floats in its line box and the
+   quote's line-height adds air above its first line. These pull both up so
+   the visible gaps match. */
+.start-intro h3 {
+    margin-top: -0.22em;
+}
+
+/* Start page quotes (templates/quotes.html, static/js/quotes.js). Every quote
+   sits in the same grid cell, all but one invisible, so the tallest reserves
+   the height and nothing below moves while one is typed. */
+.quote-block {
+    max-width: 34em;
+    margin: calc(var(--start-rhythm) - 0.6em) 0 var(--start-rhythm);
+}
+
+.quote-rotator {
+    display: grid;
+}
+
+.quote {
+    grid-area: 1 / 1;
+    align-self: start;
+}
+
+/* Without JavaScript the first quote shows; with it, the script picks. */
+.quote-rotator:not(.is-enhanced) .quote:not(:first-child),
+.quote-rotator.is-enhanced .quote:not(.is-current) {
+    visibility: hidden;
+}
+
+.quote-text {
+    font-size: 1.25em;
+    font-weight: 300;
+    line-height: 1.55;
+}
+
+.quote-author {
+    margin-top: 0.9em;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.is-animated .quote {
+    transition: opacity 0.7s ease;
+}
+
+.is-animated .quote.is-leaving {
+    opacity: 0;
+}
+
+.quote-rest {
+    visibility: hidden;
+}
+
+/* The caret is the typed span's right border, cancelled by the margin so it
+   takes no room and adds no place for a line to break. */
+.is-animated .quote-typed {
+    border-right: 0.06em solid currentColor;
+    margin-right: -0.06em;
+    animation: quote-caret-blink 0.6s ease-in-out infinite alternate;
+}
+
+.is-animated .is-typing .quote-typed {
+    animation: none;
+}
+
+@keyframes quote-caret-blink {
+    0%, 30% { border-right-color: currentColor; }
+    70%, 100% { border-right-color: transparent; }
+}
+
+/* The author arrives after the last key; the transition lives on the arrival
+   only, so the next quote's author does not flash while it resets. */
+.is-animated .quote-author {
+    opacity: 0;
+}
+
+.is-animated .is-complete .quote-author {
+    opacity: 0.8;
+    transition: opacity 0.9s ease 0.25s;
+}
+
 /* Responsive Styles */
 @media screen and (max-width: 1199px) {
     h1, h2, h3, h4 {

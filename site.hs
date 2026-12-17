@@ -1,9 +1,15 @@
 {-# LANGUAGE OverloadedStrings #-}
+import           Data.Aeson                     ( (.:)
+                                                , (.:?)
+                                                )
+import qualified Data.Aeson                    as Aeson
+import qualified Data.ByteString.Lazy          as BL
 import           Data.List                      ( isSuffixOf )
 import           Data.Time                      ( getCurrentTime
                                                 , toGregorian
                                                 , utctDay
                                                 )
+import qualified Data.Yaml                     as Yaml
 import           Hakyll
 
 --------------------------------------------------------------------------------
@@ -43,6 +49,9 @@ site ctx = do
   create ["robots.txt"] $ do
     route idRoute
     compile $ makeItem (unlines ["User-agent: *", "Allow: /", "", "Sitemap: " ++ siteUrl ++ "/sitemap.xml"])
+
+  -- curated quotes for the start page; no route of its own, quotesField loads it
+  match (fromList [quotesFile]) $ compile getResourceLBS
 
   -- llms.txt convention (llmstxt.org); a template so page URLs come from site_url
   match "llms.txt" $ do
@@ -119,6 +128,43 @@ defaultLang = "en"
 escapedMetadataField :: String -> Context a
 escapedMetadataField key = field key $ \item -> escapeHtml <$> getMetadataField' (itemIdentifier item) key
 
+-- Start-page quotes, curated in quotes.yaml and baked into the HTML at build
+-- time (templates/quotes.html), so the page fetches nothing at runtime.
+data Quote = Quote
+  { quoteText   :: String
+  , quoteAuthor :: Maybe String
+  , quoteLang   :: Maybe String
+  }
+
+instance Aeson.FromJSON Quote where
+  parseJSON = Aeson.withObject "quote" $ \entry -> do
+    text <- entry .: "text"
+    if all (== ' ') text then fail "a quote needs a non-empty text" else Quote text <$> entry .:? "author" <*> entry .:? "lang"
+
+quotesFile :: Identifier
+quotesFile = "quotes.yaml"
+
+loadQuotes :: Compiler [Quote]
+loadQuotes = do
+  yaml <- loadBody quotesFile
+  case Yaml.decodeEither' (BL.toStrict yaml) of
+    Left  problem -> fail ("quotes.yaml: " ++ Yaml.prettyPrintParseException problem)
+    Right []      -> fail "quotes.yaml: needs at least one quote"
+    Right quotes  -> return quotes
+
+quotesField :: Context a
+quotesField = listField "quotes" quoteCtx (mapM makeItem =<< loadQuotes)
+
+quoteCtx :: Context Quote
+quoteCtx =
+  field "text" (return . escapeHtml . quoteText . itemBody)
+    <> optionalQuoteField "author" quoteAuthor
+    <> optionalQuoteField "lang"   quoteLang
+
+optionalQuoteField :: String -> (Quote -> Maybe String) -> Context Quote
+optionalQuoteField key select =
+  field key $ maybe (noResult ("quote has no " ++ key)) (return . escapeHtml) . select . itemBody
+
 siteUrl :: String
 siteUrl = "https://lukaserlenbach.github.io"
 
@@ -140,6 +186,7 @@ siteCtx year =
     <> alternatePathField
     <> xDefaultPathField
     <> ogLocaleField
+    <> quotesField
     <> defaultContext
     <> constField "lang" defaultLang   -- after defaultContext so page metadata wins
 

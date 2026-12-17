@@ -1,0 +1,54 @@
+# Quotes for the typewriter on the start page.
+#
+# Each entry needs `text`. `author` is optional, and so is `lang` (set it when
+# a quote is not in English, e.g. `lang: de`, so screen readers pronounce it
+# right). Leave the quotation marks out; the page adds them.
+#
+# The first entry is the one shown to visitors without JavaScript.
+
+- text: "Was kann ich wollen, wenn ich alles darf?"
+  lang: de
+
+- text: "Nicht reizreaktiv, sondern handlungsfähig."
+  lang: de
+
+- text: "Scham gedeiht im Verborgenen."
+  lang: de
+
+- text: "Angst vor dem, was schon eingetreten ist."
+  lang: de
+
+- text: "Is there love without risk?"
+
+- text: "Planung ersetzt Zufall durch Irrtum."
+  lang: de
+
+- text: "Die Krise ist eine produktive Zeit. Man muss ihr nur den Beigeschmack der Katastrophe nehmen."
+  lang: de
+
+- text: "Ein erfülltes Leben zeigt sich in der spannungsvollen Vereinigung von Gegensätzen."
+  lang: de
+
+- text: "Wut labert nicht."
+  lang: de
+
+- text: "Reality doesn’t care."
+
+- text: "Nie den Mut zu gewinnen, nur die Angst zu verlieren."
+  lang: de
+
+- text: "Everything is amazing and I am not happy."
+
+- text: "Entschlossenheit oder Starrsinn?"
+  lang: de
+
+- text: "It’s hard to compete with someone who’s having fun."
+
+- text: "Wo wirst du nur geliebt und nicht gebraucht?"
+  lang: de
+
+- text: "What are you ignoring right now?"
+
+- text: "What are you good at?"
+
+- text: "How do you get what you want?"
