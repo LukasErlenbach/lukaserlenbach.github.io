@@ -92,8 +92,8 @@ h3 {
 }
 
 /* Equal boxes do not look equal: the ornament floats in its line box and the
-   quote's line-height adds air above its first line. These pull both up so
-   the visible gaps match. */
+   quote label has air above its text. This and the quote block's top margin
+   pull both up so the visible gaps match. */
 .start-intro h3 {
     margin-top: -0.22em;
 }
@@ -103,7 +103,14 @@ h3 {
    the height and nothing below moves while one is typed. */
 .quote-block {
     max-width: 34em;
-    margin: calc(var(--start-rhythm) - 0.6em) 0 var(--start-rhythm);
+    margin: calc(var(--start-rhythm) - 0.3em) 0 var(--start-rhythm);
+}
+
+/* Says what the changing sentence is; static, so only the quote moves. */
+.quote-label {
+    margin-bottom: 0.6em;
+    font-size: 0.9em;
+    opacity: 0.8;
 }
 
 .quote-rotator {
